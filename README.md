@@ -4,7 +4,7 @@
 
 ![The motor axis holding position, with the magnet field, phase currents and serial monitor](docs/axis.webp)
 
-OpenLM is a linear motor you can build at home, with a printed machine that winds its coils. This page runs both machines in the browser. The controllers are the project's own C++ firmware compiled to WebAssembly, so a command behaves here as it does on the board, including the refusals.
+[OpenLM](https://github.com/maci0/openlm) is a linear motor you can build at home, with a printed machine that winds its coils. This page runs both machines in the browser. The controllers are the project's own C++ firmware compiled to WebAssembly, so a command behaves here as it does on the board, including the refusals.
 
 Use it to learn the commands before wiring anything, to see what a fault looks like, and to test a firmware change against friction, mass and wiring mistakes.
 
@@ -54,7 +54,7 @@ The executable serves the same page without internet access. It also runs the fi
 
 ## Change the design or firmware
 
-`firmware/` and `design/` are copies from the OpenLM project. Refresh them with a generated compact build at hand:
+`firmware/` and `design/` are copies from [the OpenLM project](https://github.com/maci0/openlm). Refresh them with a generated compact build at hand:
 
 ```sh
 bun run sync ../openlm ../openlm/builds/compact
@@ -63,6 +63,8 @@ bun run firmware && bun test
 
 `bun run sync --check` with the same paths reports stale copies and changes nothing. Checks: `bun run lint`, `bun run check`, `bun test`, `bun test --aot`.
 
-## Credits
+## License and credits
 
-Winding dimensions and phase order follow [cmore839's DIY Linear Motor](https://github.com/cmore839/DIY-Linear-Motor) (CC BY-NC 4.0). The page uses [three.js](https://threejs.org) (MIT) and the [Archivo](https://github.com/Omnibus-Type/Archivo) typeface (OFL). Full notices are in [THIRD_PARTY.txt](THIRD_PARTY.txt), and design decisions are in [docs/provenance.md](docs/provenance.md).
+[CC BY-NC 4.0](LICENSE). You may use, share and change the twin for non-commercial purposes if you credit OpenLM, link to this repository and say what you changed.
+
+Winding dimensions and phase order follow [cmore839's DIY Linear Motor](https://github.com/cmore839/DIY-Linear-Motor) (also CC BY-NC 4.0). The page uses [three.js](https://threejs.org) (MIT) and the [Archivo](https://github.com/Omnibus-Type/Archivo) typeface (OFL), which keep their own licenses. Full notices are in [THIRD_PARTY.txt](THIRD_PARTY.txt), and design decisions are in [docs/provenance.md](docs/provenance.md).
