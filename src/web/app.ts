@@ -271,11 +271,14 @@ async function loadBuild(name: ProfileName, current: () => boolean): Promise<voi
     readAsset(name === "reference" ? referenceParts : compactParts),
   ]);
   if (!current()) return;
-  profile = next;
+  // A damaged file throws here, before anything on the page changes.
   const geometry = readParts(parts);
+  const nextAxis = new AxisScene(next.dimensions, geometry);
+  const nextWinder = new WinderScene(next.dimensions, geometry);
   const replaced = started ? [axisScene.root, winderScene.root] : [];
-  axisScene = new AxisScene(profile.dimensions, geometry);
-  winderScene = new WinderScene(profile.dimensions, geometry);
+  profile = next;
+  axisScene = nextAxis;
+  winderScene = nextWinder;
   buildTwins();
   const first = !started;
   openMachine();
