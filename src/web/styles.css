@@ -1,0 +1,696 @@
+@font-face {
+  font-family: "Archivo Variable";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  src: url("../../node_modules/@fontsource-variable/archivo/files/archivo-latin-standard-normal.woff2") format("woff2");
+}
+
+:root {
+  color-scheme: light;
+  --ink: #172e30;
+  --muted: #4e6664;
+  --line: #c8d5cf;
+  --paper: #f8f9f4;
+  --well: #eaefe6;
+  --mat: #1f5a50;
+  --go: #00634f;
+  --copper: #a04a22;
+  --stop: #a3271c;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font:
+    450 16px / 1.5 "Archivo Variable",
+    system-ui,
+    sans-serif;
+}
+
+h1,
+h2,
+p,
+figure,
+dl,
+dd {
+  margin: 0;
+}
+
+h2 {
+  font-size: 18px;
+  font-weight: 650;
+  line-height: 1.3;
+}
+
+a {
+  color: var(--go);
+  text-underline-offset: 3px;
+}
+
+button,
+select,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+button,
+select {
+  min-height: 38px;
+  padding: 6px 13px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: var(--well);
+}
+
+button:active {
+  background: var(--line);
+}
+
+button:disabled,
+select:disabled,
+button[aria-disabled="true"] {
+  color: var(--muted);
+  background: var(--well);
+  cursor: default;
+}
+
+:focus-visible {
+  outline: 3px solid #b75021;
+  outline-offset: 2px;
+}
+
+header :focus-visible,
+.stage :focus-visible {
+  outline-color: #ffc9a3;
+}
+
+header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 28px;
+  padding: 8px 20px;
+  background: var(--ink);
+  color: #fff;
+}
+
+.brand {
+  font-size: 20px;
+  font-weight: 720;
+  font-stretch: 112%;
+}
+
+.brand span {
+  font-weight: 400;
+  color: #c8e0d7;
+}
+
+nav {
+  display: flex;
+  gap: 4px;
+}
+
+nav a {
+  padding: 8px 12px;
+  color: #c8e0d7;
+  text-decoration: none;
+  border-bottom: 3px solid transparent;
+}
+
+nav a:hover {
+  color: #fff;
+}
+
+nav a[aria-current] {
+  color: #fff;
+  font-weight: 650;
+  border-color: #e08a4c;
+}
+
+.build {
+  margin-left: auto;
+}
+
+.build select {
+  margin-left: 6px;
+  color: var(--ink);
+}
+
+main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 372px;
+  grid-template-areas: "stage panel" "plots panel" "bench live" "about about";
+}
+
+.stage {
+  grid-area: stage;
+  position: relative;
+  container-type: inline-size;
+  height: clamp(340px, 56vh, 640px);
+  background: var(--mat);
+  color: #fff;
+}
+
+#view {
+  height: 100%;
+}
+
+#scene {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+}
+
+#view:focus-visible {
+  outline-offset: -5px;
+}
+
+#scene:active {
+  cursor: grabbing;
+}
+
+.status {
+  position: absolute;
+  inset: 0 0 auto;
+  padding: 16px 22px 34px;
+  background: linear-gradient(rgb(31 90 80 / 0.94) 55%, rgb(31 90 80 / 0));
+  pointer-events: none;
+}
+
+.status h1 {
+  font-size: clamp(25px, 3vw, 40px);
+  font-weight: 640;
+  font-stretch: 106%;
+  line-height: 1.12;
+  text-wrap: balance;
+}
+
+.status p {
+  margin-top: 6px;
+  max-width: 58ch;
+  color: #d3e6df;
+}
+
+.viewbar {
+  position: absolute;
+  inset: auto auto 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px 8px 22px;
+  background: var(--mat);
+  border-top-right-radius: 5px;
+}
+
+.viewbar > * {
+  white-space: nowrap;
+}
+
+.hint {
+  position: absolute;
+  inset: auto 0 0 auto;
+  padding: 8px 20px;
+  font-size: 14px;
+  color: #d3e6df;
+  background: var(--mat);
+  border-top-left-radius: 5px;
+  pointer-events: none;
+}
+
+@container (max-width: 720px) {
+  .hint {
+    display: none;
+  }
+}
+
+.viewbar button,
+.viewbar select {
+  background: #143d36;
+  color: #fff;
+  border-color: #4a8578;
+}
+
+.viewbar button:enabled:hover {
+  background: #0f2f2a;
+}
+
+.viewbar :disabled {
+  color: #9dbdb3;
+  background: transparent;
+}
+
+.panel {
+  grid-area: panel;
+}
+
+/* The sticky box is a child because a sticky grid item can leave its own grid area. */
+.deck {
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  height: 100%;
+  /* Below the header at the top of the page, the send box is still on screen. */
+  max-height: max(100vh - 60px, 620px);
+  padding: 18px 20px;
+}
+
+.controls {
+  display: grid;
+  gap: 14px;
+}
+
+.switch {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+}
+
+.switch input {
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  accent-color: var(--go);
+}
+
+.supply {
+  font-size: 18px;
+  font-weight: 650;
+}
+
+.supply input {
+  appearance: none;
+  position: relative;
+  flex: none;
+  width: 48px;
+  height: 26px;
+  background: #6f807b;
+  border-radius: 13px;
+  cursor: pointer;
+}
+
+.supply input::before {
+  content: "";
+  position: absolute;
+  inset: 3px auto 3px 3px;
+  width: 20px;
+  background: #fff;
+  border-radius: 50%;
+  transition: translate 0.15s;
+}
+
+.supply input:checked {
+  background: var(--go);
+}
+
+.supply input:checked::before {
+  translate: 22px;
+}
+
+.commands,
+.hand {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.commands > *,
+.hand > * {
+  flex: 1 1 auto;
+  padding-inline: 9px;
+}
+
+.commands .main {
+  flex-basis: 100%;
+  min-height: 46px;
+  color: #fff;
+  font-weight: 650;
+  background: var(--go);
+  border-color: var(--go);
+}
+
+.commands .main:hover {
+  background: #004b3c;
+}
+
+.commands .main[aria-disabled="true"] {
+  color: var(--muted);
+  background: var(--well);
+  border-color: var(--line);
+}
+
+.commands .off {
+  color: var(--stop);
+  font-weight: 650;
+  border-color: var(--stop);
+}
+
+.monitor {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 260px;
+}
+
+.monitor-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+#log:empty::before {
+  content: "Commands and replies appear here.";
+  color: var(--muted);
+}
+
+#log {
+  flex: 1 1 200px;
+  height: 200px;
+  margin: 8px 0;
+  padding: 8px 10px;
+  overflow: auto;
+  font:
+    13px / 1.5 ui-monospace,
+    "Cascadia Mono",
+    "Liberation Mono",
+    monospace;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  background: var(--well);
+  border: 1px solid var(--line);
+  border-radius: 5px;
+}
+
+#log .sent {
+  color: var(--copper);
+  font-weight: 700;
+}
+
+#send {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+#send input {
+  flex: 1;
+  min-width: 0;
+  min-height: 38px;
+  padding: 6px 10px;
+  background: #fff;
+  border: 1px solid #81938b;
+  border-radius: 5px;
+}
+
+.plots {
+  grid-area: plots;
+  display: grid;
+  gap: 16px;
+  padding: 18px 22px 22px;
+  border-right: 1px solid var(--line);
+}
+
+figcaption,
+caption {
+  color: var(--muted);
+  font-size: 14px;
+  text-align: left;
+}
+
+.key {
+  display: inline-block;
+}
+
+figcaption i {
+  display: inline-block;
+  width: 14px;
+  height: 0;
+  margin: 0 5px 3px 12px;
+  border-top: 3px solid;
+}
+
+figcaption i.dash {
+  border-top-style: dashed;
+}
+
+figure canvas {
+  display: block;
+  width: 100%;
+  height: 150px;
+  margin-top: 4px;
+}
+
+#lay {
+  height: 230px;
+}
+
+.traces {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+  align-items: end;
+}
+
+.readings {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+table {
+  border-collapse: collapse;
+}
+
+tbody {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 28px;
+}
+
+tr {
+  display: flex;
+  flex-direction: column-reverse;
+}
+
+th {
+  padding: 0;
+  font-size: 14px;
+  font-weight: 450;
+  color: var(--muted);
+  text-align: left;
+}
+
+td {
+  padding: 0;
+  font-size: 20px;
+  font-weight: 620;
+  font-variant-numeric: tabular-nums;
+}
+
+.bench,
+.live,
+.about {
+  padding: 26px 22px;
+  border-top: 1px solid var(--line);
+}
+
+.bench {
+  grid-area: bench;
+}
+
+.live {
+  grid-area: live;
+  border-left: 1px solid var(--line);
+}
+
+.about {
+  grid-area: about;
+}
+
+.bench p,
+.live p {
+  margin: 6px 0 16px;
+  max-width: 68ch;
+  color: var(--muted);
+}
+
+.settings {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 18px 28px;
+}
+
+#push-left,
+#push-right {
+  touch-action: none;
+  user-select: none;
+}
+
+.settings[inert] {
+  opacity: 0.45;
+}
+
+.settings .faults {
+  display: grid;
+  gap: 8px;
+}
+
+.settings .range {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 2px 10px;
+}
+
+.settings output {
+  font-weight: 620;
+  font-variant-numeric: tabular-nums;
+}
+
+.settings input[type="range"] {
+  grid-column: 1 / -1;
+  width: 100%;
+  height: 26px;
+  margin: 0;
+  accent-color: var(--go);
+}
+
+.about dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 18px 32px;
+  margin: 14px 0 20px;
+  grid-auto-flow: dense;
+}
+
+.about dt {
+  font-weight: 650;
+}
+
+.about dl > div {
+  max-width: 44ch;
+}
+
+.credit,
+.noscript {
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.noscript {
+  padding: 20px;
+}
+
+.unseen {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+[hidden] {
+  display: none;
+}
+
+main:has(#live[hidden]) {
+  grid-template-areas: "stage panel" "plots panel" "bench bench" "about about";
+}
+
+@media (min-width: 641px) {
+  .plots:has(#field-figure[hidden]) {
+    grid-template-columns: 380px minmax(0, 1fr);
+    gap: 40px;
+    align-items: center;
+  }
+}
+
+@media (max-width: 1020px) {
+  main,
+  main:has(#live[hidden]) {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "stage" "panel" "plots" "bench" "live" "about";
+  }
+
+  .deck {
+    position: static;
+    max-height: none;
+  }
+
+  .plots {
+    border-right: 0;
+  }
+
+  .live {
+    border-left: 0;
+  }
+
+  .stage {
+    height: clamp(330px, 52vh, 520px);
+  }
+
+  .monitor {
+    min-height: 0;
+  }
+
+  #log {
+    flex: none;
+    height: 150px;
+  }
+}
+
+@media (max-width: 640px) {
+  header {
+    padding: 8px 14px;
+  }
+
+  .build {
+    margin-left: 0;
+  }
+
+  .status {
+    padding: 12px 14px 30px;
+  }
+
+  .viewbar {
+    gap: 6px;
+    padding-left: 14px;
+    font-size: 15px;
+  }
+
+  .viewbar > * {
+    padding-inline: 9px;
+  }
+
+  .deck,
+  .plots,
+  .bench,
+  .live,
+  .about {
+    padding-inline: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .supply input::before {
+    transition: none;
+  }
+}

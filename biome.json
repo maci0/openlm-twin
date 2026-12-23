@@ -1,0 +1,11 @@
+{
+  "files": { "includes": ["src/**", "scripts/**", "test/**", "*.json", "!**/bun.lock"] },
+  "formatter": { "indentStyle": "space", "lineWidth": 130 },
+  "linter": {
+    "rules": {
+      "style": {
+        "noNonNullAssertion": "off"
+      }
+    }
+  }
+}

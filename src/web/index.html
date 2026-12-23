@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OpenLM digital twin</title>
+<meta name="description" content="Run the OpenLM linear motor and its coil winder in the browser. The controller firmware is the same code you flash to the board.">
+<meta name="theme-color" content="#172e30">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<header>
+  <p class="brand">OpenLM <span>digital twin</span></p>
+  <nav aria-label="Machine">
+    <a id="tab-axis" href="#axis">Motor axis</a>
+    <a id="tab-winder" href="#winder">Coil winder</a>
+  </nav>
+  <label class="build">Build
+    <select id="profile">
+      <option value="reference">150 mm reference</option>
+      <option value="compact">90 mm compact</option>
+    </select>
+  </label>
+</header>
+<main>
+  <section class="stage" aria-labelledby="state">
+    <div id="view" role="application" aria-label="3D model of the selected machine. Arrow keys turn it, plus and minus zoom.">
+      <canvas id="scene"></canvas>
+    </div>
+    <div class="status">
+      <h1 id="state" aria-live="polite">Loading the machine</h1>
+      <p id="note"></p>
+    </div>
+    <div class="viewbar">
+      <button type="button" id="pause">Pause</button>
+      <label>Speed <select id="speed"></select></label>
+      <button type="button" id="reset-view">Reset view</button>
+    </div>
+    <p class="hint">Drag to turn, Ctrl and scroll to zoom</p>
+  </section>
+
+  <section class="panel" id="controls" aria-label="Controls" inert>
+    <div class="deck">
+      <div class="controls">
+        <label class="switch supply" id="supply-row"><input type="checkbox" id="supply"> <span id="supply-label">12 V motor supply</span></label>
+        <div class="commands" id="commands"></div>
+        <div class="hand" id="hand">
+          <button type="button" id="push-left">Push left</button>
+          <button type="button" id="push-right">Push right</button>
+          <button type="button" id="cassette">Fit empty cassette</button>
+          <button type="button" id="restart">Restart board</button>
+        </div>
+        <label class="switch" id="auto-row"><input type="checkbox" id="auto" checked> Continue after each layer</label>
+      </div>
+      <div class="monitor">
+        <div class="monitor-head">
+          <h2 id="monitor-title">Serial monitor</h2>
+          <button type="button" id="status">Status</button>
+        </div>
+        <div id="log" role="log" aria-labelledby="monitor-title"></div>
+        <form id="send">
+          <label for="line">Send</label>
+          <input id="line" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="32">
+          <button type="submit">Send</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section class="plots" aria-label="Measurements">
+    <figure id="field-figure">
+      <figcaption>Magnet field at the windings, tesla. Coil shade follows current.</figcaption>
+      <canvas id="field" role="img" aria-label="Radial field along the shaft with the six coils at their current position"></canvas>
+    </figure>
+    <figure id="lay-figure">
+      <figcaption>Wire in the cassette, cut through one side of the coil</figcaption>
+      <canvas id="lay" role="img" aria-label="Cross-section of the coil showing where each turn landed"></canvas>
+    </figure>
+    <div class="traces">
+      <figure id="current-figure">
+        <figcaption id="trace-a-caption"></figcaption>
+        <canvas id="trace-a" role="img" aria-labelledby="trace-a-caption"></canvas>
+      </figure>
+      <figure>
+        <figcaption id="trace-b-caption"></figcaption>
+        <canvas id="trace-b" role="img" aria-labelledby="trace-b-caption"></canvas>
+      </figure>
+    </div>
+    <div class="readings">
+      <table>
+        <caption class="unseen">Readings</caption>
+        <tbody id="readings"></tbody>
+      </table>
+      <button type="button" id="csv">Download trace (CSV)</button>
+    </div>
+  </section>
+
+  <section class="bench" id="bench" aria-labelledby="bench-title" inert>
+    <h2 id="bench-title">Change the machine</h2>
+    <p id="bench-intro"></p>
+    <div class="settings" id="settings"></div>
+  </section>
+
+  <section class="live" id="live" aria-labelledby="live-title" inert>
+    <h2 id="live-title">Follow the real board</h2>
+    <p id="live-text" role="status">Connect a XIAO running the axis firmware over USB. The model then follows the encoder, and the command buttons go to the board. Tested against a simulated port only, so keep the motor supply off for the first connection.</p>
+    <button type="button" id="connect">Connect board</button>
+  </section>
+
+  <section class="about" aria-labelledby="about-title">
+    <h2 id="about-title">What is real here</h2>
+    <dl>
+      <div><dt>Firmware</dt>
+      <dd>The page runs the project’s own C++ sources, compiled to WebAssembly. Pins, clock, interrupts and serial port are simulated.</dd></div>
+      <div><dt>Force</dt>
+      <dd>Calculated from ideal N42 cylinders and the wound copper. It matches the project’s Python model within 0.2%.</dd></div>
+      <div><dt>Shape</dt>
+      <dd>Printed parts are the STL files. Rail, motors, reader and fasteners are simplified.</dd></div>
+      <div><dt>Assumed</dt>
+      <dd>Rail friction, moving mass, inductance and heat path. No physical axis has been measured yet.</dd></div>
+    </dl>
+    <p class="credit">Winding dimensions and phase order follow <a href="https://github.com/cmore839/DIY-Linear-Motor">cmore839’s DIY Linear Motor</a> (CC BY-NC 4.0). <a href="https://github.com/maci0/openlm-twin">Source and offline build</a>. <a id="licenses" href="#licenses">Third-party licenses</a>.</p>
+  </section>
+</main>
+<noscript><p class="noscript">The twin needs JavaScript and WebGL.</p></noscript>
+<script type="module" src="./app.ts"></script>
+</body>
+</html>

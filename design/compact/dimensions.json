@@ -1,0 +1,21 @@
+{
+  "travel_mm": 90,
+  "rail_mm": 200,
+  "magnet_length_mm": 22,
+  "bore_mm": 14.5,
+  "axis_height_mm": 44,
+  "turns": 224,
+  "sag": 0.016267897744243212,
+  "pitch": 7.48,
+  "width": 6.25,
+  "pack": 43.650000000000006,
+  "count": 10,
+  "stack": 220,
+  "tube": 256,
+  "support_spacing": 242,
+  "period": 44,
+  "radial": 5.25,
+  "wire_m": 13.898405899481245,
+  "coil_r": 2.825183201943577,
+  "base": 306
+}
